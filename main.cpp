@@ -348,7 +348,7 @@ int main(int argc, char** argv)
     glutInitWindowSize(1000, 700);
     glutInitWindowPosition(100, 50);
 
-    glutCreateWindow("NEON CITY - Smart City Simulator");
+    glutCreateWindow("LAMU CITY - Smart City Simulator");
 
     glClearColor(0, 0, 0, 1);
 
