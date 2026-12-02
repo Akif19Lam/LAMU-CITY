@@ -12,7 +12,7 @@ float wheelAngle = 0;
 bool nightMode = false;
 bool paused = false;
 
-// Draw rectangle
+
 void rectangle(float x1, float y1, float x2, float y2)
 {
     glBegin(GL_QUADS);
@@ -23,7 +23,7 @@ void rectangle(float x1, float y1, float x2, float y2)
     glEnd();
 }
 
-// Draw circle
+
 void circle(float x, float y, float radius)
 {
     glBegin(GL_POLYGON);
@@ -41,7 +41,7 @@ void circle(float x, float y, float radius)
     glEnd();
 }
 
-// Draw wheel
+
 void drawWheel(float x, float y)
 {
     glColor3f(0.05, 0.05, 0.05);
@@ -71,17 +71,17 @@ void drawWheel(float x, float y)
     glPopMatrix();
 }
 
-// Draw car
+
 void drawCar(float x, float y, float r, float g, float b)
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
 
-    // Body
+ 
     glColor3f(r, g, b);
     rectangle(0, 15, 120, 48);
 
-    // Roof
+   
     glBegin(GL_POLYGON);
     glVertex2f(25, 48);
     glVertex2f(43, 78);
@@ -89,7 +89,7 @@ void drawCar(float x, float y, float r, float g, float b)
     glVertex2f(105, 48);
     glEnd();
 
-    // Windows
+    
     glColor3f(0.65, 0.85, 1.0);
 
     glBegin(GL_QUADS);
@@ -104,18 +104,18 @@ void drawCar(float x, float y, float r, float g, float b)
     glVertex2f(92, 53);
     glEnd();
 
-    // Headlight
+ 
     glColor3f(1, 1, 0.4);
     rectangle(115, 30, 122, 40);
 
-    // Wheels
+  
     drawWheel(28, 15);
     drawWheel(95, 15);
 
     glPopMatrix();
 }
 
-// Draw clouds
+
 void drawCloud(float x, float y)
 {
     glPushMatrix();
@@ -131,19 +131,19 @@ void drawCloud(float x, float y)
     glPopMatrix();
 }
 
-// Draw building
+
 void drawBuilding(float x, float width, float height,
                   float r, float g, float b)
 {
     glColor3f(r, g, b);
     rectangle(x, 220, x + width, 220 + height);
 
-    // Roof
+   
     glColor3f(r * 0.7, g * 0.7, b * 0.7);
     rectangle(x - 5, 220 + height,
               x + width + 5, 230 + height);
 
-    // Windows
+  
     for(float wx = x + 15; wx < x + width - 10; wx += 35)
     {
         for(float wy = 245; wy < 220 + height - 20; wy += 45)
@@ -157,13 +157,13 @@ void drawBuilding(float x, float width, float height,
         }
     }
 
-    // Door
+    
     glColor3f(0.15, 0.12, 0.1);
     rectangle(x + width / 2 - 13, 220,
               x + width / 2 + 13, 260);
 }
 
-// Draw tree
+
 void drawTree(float x, float y)
 {
     glColor3f(0.35, 0.18, 0.08);
@@ -175,7 +175,7 @@ void drawTree(float x, float y)
     circle(x + 17, y + 43, 19);
 }
 
-// Draw streetlight
+
 void drawStreetLight(float x)
 {
     glColor3f(0.2, 0.2, 0.2);
@@ -191,7 +191,7 @@ void drawStreetLight(float x)
     circle(x + 30, 305, 9);
 }
 
-// Draw background
+
 void drawBackground()
 {
     if(nightMode)
@@ -201,7 +201,7 @@ void drawBackground()
 
     rectangle(0, 220, 1000, 700);
 
-    // Sun / Moon
+    
     if(nightMode)
     {
         glColor3f(0.95, 0.95, 0.8);
@@ -213,7 +213,7 @@ void drawBackground()
         circle(850, 590, 45);
     }
 
-    // Clouds
+    
     if(!nightMode)
     {
         drawCloud(150 + cloudX, 580);
@@ -221,7 +221,7 @@ void drawBackground()
         drawCloud(700 + cloudX, 540);
     }
 
-    // Buildings
+   
     drawBuilding(20, 120, 220, 0.65, 0.3, 0.35);
     drawBuilding(160, 140, 310, 0.3, 0.35, 0.65);
     drawBuilding(320, 115, 250, 0.55, 0.4, 0.25);
@@ -231,55 +231,54 @@ void drawBackground()
     drawBuilding(920, 100, 230, 0.6, 0.35, 0.25);
 }
 
-// Draw road
+
 void drawRoad()
 {
-    // Grass
+  
     glColor3f(0.15, 0.48, 0.17);
     rectangle(0, 0, 1000, 220);
 
-    // Sidewalk
+    
     glColor3f(0.65, 0.65, 0.65);
     rectangle(0, 190, 1000, 220);
 
-    // Road
+    
     glColor3f(0.16, 0.16, 0.18);
     rectangle(0, 60, 1000, 190);
 
-    // Road markings
+   
     glColor3f(1, 1, 1);
 
     for(int x = 0; x < 1000; x += 100)
         rectangle(x, 120, x + 55, 124);
 
-    // Road edges
     glColor3f(1, 0.85, 0.1);
     rectangle(0, 65, 1000, 69);
     rectangle(0, 185, 1000, 189);
 }
 
-// Draw entire city
+
 void drawCity()
 {
     drawBackground();
     drawRoad();
 
-    // Trees
+   
     drawTree(100, 220);
     drawTree(280, 220);
     drawTree(580, 220);
     drawTree(900, 220);
 
-    // Streetlights
+    
     drawStreetLight(390);
     drawStreetLight(690);
 
-    // Cars
+   
     drawCar(car1X, 135, 0.9, 0.05, 0.05);
     drawCar(car2X, 75, 0.05, 0.2, 0.9);
 }
 
-// Display
+
 void display()
 {
     glClear(GL_COLOR_BUFFER_BIT);
@@ -289,7 +288,7 @@ void display()
     glutSwapBuffers();
 }
 
-// Animation
+
 void update(int value)
 {
     if(!paused)
@@ -314,7 +313,7 @@ void update(int value)
     glutTimerFunc(30, update, 0);
 }
 
-// Keyboard
+
 void keyboard(unsigned char key, int x, int y)
 {
     if(key == 'n' || key == 'N')
@@ -339,7 +338,7 @@ void keyboard(unsigned char key, int x, int y)
     glutPostRedisplay();
 }
 
-// Main
+
 int main(int argc, char** argv)
 {
     glutInit(&argc, argv);
